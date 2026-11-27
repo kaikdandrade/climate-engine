@@ -1,8 +1,8 @@
-# Web Climate Engine
+# Climate Engine
 
 Uma engine visual de efeitos climáticos feita com **HTML, CSS e JavaScript puro**, usando `canvas` para desenhar partículas atmosféricas em tempo real. O projeto inclui uma página de demonstração com controles para alternar climas, ajustar intensidade, configurar vento e pausar a animação.
 
-🔗 **Demo:** https://kaikdandrade.github.io/Web-Climate-Engine/
+🔗 **Demonstração:** https://kaikdandrade.github.io/climate-engine/
 
 ## ✨ Recursos
 
@@ -29,7 +29,7 @@ Uma engine visual de efeitos climáticos feita com **HTML, CSS e JavaScript puro
 ## 📁 Estrutura do projeto
 
 ```text
-Web-Climate-Engine/
+climate-engine/
 ├── Climate.js
 ├── README.md
 └── docs/
