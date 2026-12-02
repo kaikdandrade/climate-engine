@@ -1,13 +1,18 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Web Climate Engine</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b1220" />
+    <title data-lang="meta/title">Web Climate Engine</title>
     <link rel="stylesheet" href="style.css">
     <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
-    <script src="https://cdn.jsdelivr.net/gh/kaikdandrade/Web-Climate-Engine@main/Climate.js" defer></script>
+    <!-- Usa o Climate.js local (Live Server na raiz do repo); se não existir, como no GitHub Pages, cai para o CDN. -->
+    <script src="../Climate.js"></script>
+    <script>
+        window.Climate || document.write('<script src="https://cdn.jsdelivr.net/gh/kaikdandrade/Web-Climate-Engine@main/Climate.js"><\/script>');
+    </script>
 </head>
 
 <body class="sunny">
@@ -18,83 +23,144 @@
     <div class="scene-glow" aria-hidden="true"></div>
     <div class="ground" aria-hidden="true"></div>
 
-    <div class="desert-cactus" aria-hidden="true">
-        <div class="cactus">
-            <div class="cactus-tall">
-                <span class="cactus-arm cactus-arm-left"></span>
-                <span class="cactus-arm cactus-arm-right"></span>
-                <span class="cactus-flower"></span>
+    <!-- Painel de controle: lateral no computador, "bottom sheet" no celular. -->
+    <aside class="panel" id="panel" aria-labelledby="panelTitle">
+        <header class="panel-head">
+            <button class="panel-grip" id="panelGrip" type="button" data-lang-attr="aria-label:panel/toggle; title:panel/toggle"></button>
+
+            <div class="brand">
+                <span class="brand-icon" id="brandIcon" aria-hidden="true">☀️</span>
+                <div class="brand-text">
+                    <span class="eyebrow" data-lang="panel/eyebrow">Atmosphere Engine</span>
+                    <h1 id="panelTitle"><span id="currentName">Daily Cycle</span></h1>
+                    <span class="fps-chip" id="fpsChip" aria-live="off">-- FPS</span>
+                </div>
             </div>
-        </div>
-    </div>
 
-    <div class="snow-snowman" aria-hidden="true">
-        <div class="snowman">
-            <span class="snowman-hat"></span>
-            <span class="snowman-head"></span>
-            <span class="snowman-body"></span>
-        </div>
-    </div>
-
-    <aside class="panel">
-        <div class="panel-header">
-            <div>
-                <span class="eyebrow">Atmosphere Engine</span>
-                <h1>Climate<br><strong>Controls</strong></h1>
+            <div class="head-actions">
+                <button class="icon-btn" id="pauseBtn" type="button" data-lang-attr="aria-label:panel/pause; title:panel/pause">
+                    <span aria-hidden="true" id="pauseIcon">❚❚</span>
+                </button>
+                <button class="icon-btn" id="collapseBtn" type="button" aria-expanded="true" data-lang-attr="aria-label:panel/toggle; title:panel/toggle">
+                    <span aria-hidden="true" class="chevron"></span>
+                </button>
             </div>
-            <div class="badge" id="badge">SUNNY</div>
+        </header>
+
+        <div class="panel-body" id="panelBody">
+            <section class="section">
+                <h2 class="section-title" data-lang="panel/climate">Climate</h2>
+                <div class="climate-grid" id="climateGrid" role="radiogroup" data-lang-attr="aria-label:panel/climate"></div>
+            </section>
+
+            <section class="section" id="timeSection">
+                <div class="row-head">
+                    <h2 class="section-title" data-lang="panel/timeOfDay">Time of Day</h2>
+                    <span class="value-chip" id="timeState">Day</span>
+                </div>
+                <div class="segmented" id="timeOfDay" role="radiogroup">
+                    <button type="button" data-value="auto" data-lang="time/autoShort">Auto</button>
+                    <button type="button" data-value="day" data-lang="time/day">Day</button>
+                    <button type="button" data-value="night" data-lang="time/night">Night</button>
+                </div>
+            </section>
+
+            <section class="section">
+                <h2 class="section-title" data-lang="panel/atmosphere">Atmosphere</h2>
+
+                <div class="slider" id="intensityControl">
+                    <div class="row-head">
+                        <label for="intensity" data-lang="panel/intensity">Intensity</label>
+                        <output id="intensityValue" for="intensity">50%</output>
+                    </div>
+                    <input id="intensity" type="range" min="1" max="100" value="50" />
+                </div>
+
+                <div class="slider" id="windPowerControl">
+                    <div class="row-head">
+                        <label for="windPower" data-lang="panel/windPower">Wind Power</label>
+                        <output id="windPowerValue" for="windPower">0%</output>
+                    </div>
+                    <input id="windPower" type="range" min="0" max="100" value="0" />
+                    <p class="hint" id="windHint"></p>
+                </div>
+
+                <div class="field" id="windDirectionControl">
+                    <div class="row-head">
+                        <span class="label" data-lang="panel/windDirection">Wind Direction</span>
+                        <span class="value-chip" id="windDirectionName">Right</span>
+                    </div>
+                    <div class="segmented" id="windDirection" role="radiogroup">
+                        <button type="button" data-value="left"><span aria-hidden="true">←</span> <span data-lang="wind/left">Left</span></button>
+                        <button type="button" data-value="right"><span data-lang="wind/right">Right</span> <span aria-hidden="true">→</span></button>
+                    </div>
+                </div>
+
+                <label class="switch-row" id="bubbleClickControl" for="bubbleClick">
+                    <span>
+                        <span class="label" data-lang="panel/bubbleClick">Pop bubbles on click</span>
+                        <span class="hint" data-lang="panel/bubbleHint">Tap or click a bubble to pop it.</span>
+                    </span>
+                    <span class="switch">
+                        <input id="bubbleClick" type="checkbox" role="switch" checked />
+                        <span class="switch-track" aria-hidden="true"></span>
+                    </span>
+                </label>
+            </section>
+
+            <section class="section">
+                <h2 class="section-title" data-lang="panel/settings">Settings</h2>
+                <div class="field">
+                    <span class="label" data-lang="panel/language">Language</span>
+                    <div class="segmented" id="languageSwitch" role="radiogroup"></div>
+                </div>
+                <div class="field">
+                    <span class="label" data-lang="panel/quality">Quality</span>
+                    <div class="segmented" id="qualitySwitch" role="radiogroup">
+                        <button type="button" data-value="auto" data-lang="quality/auto">Auto</button>
+                        <button type="button" data-value="low" data-lang="quality/low">Low</button>
+                        <button type="button" data-value="high" data-lang="quality/high">High</button>
+                    </div>
+                    <span class="hint" data-lang="quality/hint"></span>
+                </div>
+                <div class="field">
+                    <span class="label" data-lang="panel/fps">FPS</span>
+                    <div class="segmented" id="fpsSwitch" role="radiogroup">
+                        <button type="button" data-value="html" data-lang="fps/html">Panel</button>
+                        <button type="button" data-value="canvas" data-lang="fps/canvas">Canvas</button>
+                        <button type="button" data-value="off" data-lang="fps/off">Off</button>
+                    </div>
+                    <span class="hint" data-lang="fps/hint"></span>
+                </div>
+                <div class="actions">
+                    <button class="btn" id="resetBtn" type="button">
+                        <span aria-hidden="true">↺</span> <span data-lang="panel/reset">Reset</span>
+                    </button>
+                    <button class="btn" id="fullscreenBtn" type="button">
+                        <span aria-hidden="true">⛶</span> <span data-lang="panel/fullscreen">Fullscreen</span>
+                    </button>
+                    <button class="btn" id="hideBtn" type="button">
+                        <span aria-hidden="true">◌</span> <span data-lang="panel/hide">Hide UI</span>
+                    </button>
+                </div>
+            </section>
+
+            <footer class="panel-foot">
+                <span class="kbd-hint" data-lang="panel/shortcuts">H hide · Space pause</span>
+            </footer>
         </div>
-
-        <div class="control">
-            <label for="climateOptions">
-                Climate
-            </label>
-            <select id="climateOptions">
-                <option value="sunny">Sunny</option>
-                <option value="rain">Rain</option>
-                <option value="storm">Storm</option>
-                <option value="snow">Snow</option>
-                <option value="autumn">Autumn Breeze</option>
-                <option value="petals">Gale of Petals</option>
-                <option value="sandstorm">Sandstorm</option>
-            </select>
-        </div>
-
-        <div class="control">
-            <label for="intensity">
-                Intensity
-                <span id="intensityValue">50%</span>
-            </label>
-            <input id="intensity" type="range" min="1" max="100" value="50" />
-        </div>
-
-        <div class="control" id="windPowerControl">
-            <label for="windPower">
-                Wind Power
-                <span id="windPowerValue">30%</span>
-            </label>
-            <input id="windPower" type="range" min="0" max="100" value="30" />
-        </div>
-
-        <div class="control" id="windDirectionControl">
-            <label for="windDirection">
-                Wind Direction
-                <span id="windDirectionName">Right</span>
-            </label>
-            <select id="windDirection">
-                <option value="right">Right</option>
-                <option value="left">Left</option>
-            </select>
-        </div>
-
-        <button class="primary" id="controlBtn" type="button">
-            <span class="btn-icon" aria-hidden="true">❚❚</span>
-            <span class="btn-text">Pause</span>
-        </button>
-
-        <span class="toggle-panel"></span>
     </aside>
 
+    <!-- FPS mostrado pelo HTML quando a interface está oculta (modo "Painel"). -->
+    <div class="fps-float" id="fpsFloat" aria-hidden="true">-- FPS</div>
+
+    <!-- Botão para trazer o painel de volta quando a interface está oculta. -->
+    <button class="show-ui" id="showUiBtn" type="button" data-lang-attr="aria-label:panel/show; title:panel/show">
+        <span aria-hidden="true">⚙</span>
+    </button>
+
+    <script src="https://cdn.jsdelivr.net/gh/kaikdandrade/language-controller@1/LanguageController.js"></script>
+    <script src="i18n.js"></script>
     <script src="main.js"></script>
 </body>
 
