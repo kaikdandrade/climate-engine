@@ -1,22 +1,20 @@
 # Climate Engine
 
-Uma engine visual de efeitos climáticos feita com **HTML, CSS e JavaScript puro**, usando `canvas` para desenhar partículas atmosféricas em tempo real. O projeto inclui uma página de demonstração com controles para alternar climas, ajustar intensidade, configurar vento e pausar a animação.
+Uma engine visual de efeitos climáticos feita com **HTML, CSS e JavaScript puro**, usando `canvas` para desenhar partículas atmosféricas em tempo real. O projeto inclui uma página de demonstração interativa com controles para alternar climas, ajustar intensidade, configurar vento e pausar a animação.
 
 🔗 **Demonstração:** https://kaikdandrade.github.io/climate-engine/
 
 ## ✨ Recursos
 
-- Efeitos climáticos renderizados em `canvas`.
-- Código em JavaScript puro, sem dependências obrigatórias para execução local.
-- Controle de intensidade dos efeitos.
-- Controle de força e direção do vento nos climas compatíveis.
-
-* DOCS:
-* Painel de controle com grade de climas, sliders, botões segmentados, atalhos de teclado (H oculta a interface, Espaço pausa), tela cheia e FPS (visível com o painel recolhido e, com a interface oculta, num canto da tela; pode ser exibido pelo HTML, desenhado pela engine ou desligado).
-* Funciona em computador, tablet e celular: no celular o painel vira uma "gaveta" inferior (com faixa de climas deslizante) e, deitado, fica na lateral.
-* Qualidade automática: menos partículas em telas pequenas/touch, com opções Leve/Alta no painel.
-* Em inglês, português e espanhol (via [LanguageController](https://github.com/kaikdandrade/language-controller)).
-* Ao trocar de clima, todas as configurações voltam ao padrão daquele clima.
+- 12 efeitos climáticos renderizados em `canvas` com transição suave (crossfade) entre climas.
+- Código em JavaScript puro, sem dependências em tempo de execução.
+- Suporte a **Browser Global / UMD** (`Climate.js`), **ES Modules** (`dist/climate-engine.mjs`), **versão minificada** (`dist/climate-engine.min.js`) e **TypeScript** (`Climate.d.ts`).
+- Controle de intensidade, força e direção do vento (`right`, `left`, `diagonal_right`, `diagonal_left`, `swirl`).
+- Loop gerenciado opcional (`start()` / `stop()`) ou manual (`tick(timestamp)`), além de limpeza de recursos (`destroy()`).
+- **Demo (`docs/`)**:
+  - Painel de controle responsivo (computador, tablet e celular com gaveta inferior e faixa deslizante), atalhos de teclado (`H` oculta a interface, `Espaço` pausa), tela cheia e FPS (Painel, Canvas ou Desligado).
+  - Qualidade automática com opção Leve/Alta e idioma em inglês, português e espanhol (via [LanguageController](https://github.com/kaikdandrade/language-controller)).
+  - Ao trocar de clima, todas as configurações voltam ao padrão daquele clima.
 
 ## 🌦️ Climas disponíveis
 
@@ -37,14 +35,23 @@ Uma engine visual de efeitos climáticos feita com **HTML, CSS e JavaScript puro
 
 ```text
 climate-engine/
-├── Climate.js
-├── README.md
-└── docs/
-    ├── index.html
-    ├── style.css
-    ├── main.js
-    ├── i18n.js
-    └── favicon.ico
+├── src/                      # Código-fonte modular (ES Modules)
+│   ├── Climate.js
+│   ├── constants.js
+│   ├── utils.js
+│   └── climates/
+├── dist/                     # Bundles gerados (UMD, ESM, minificado)
+│   ├── climate-engine.js
+│   ├── climate-engine.mjs
+│   └── climate-engine.min.js
+├── Climate.js                # Bundle UMD/Global principal (compatível com CDN)
+├── Climate.d.ts              # Definições de tipos TypeScript
+├── docs/                     # Demonstração web (GitHub Pages)
+├── scripts/                  # Build e lint sem dependências externas
+├── tests/                    # Testes automatizados (node --test)
+├── package.json
+├── CHANGELOG.md
+└── README.md
 ```
 
 ## 🚀 Como testar localmente
@@ -52,11 +59,19 @@ climate-engine/
 Clone o repositório:
 
 ```bash
-git clone https://github.com/kaikdandrade/Web-Climate-Engine.git
-cd Web-Climate-Engine
+git clone https://github.com/kaikdandrade/climate-engine.git
+cd climate-engine
 ```
 
 Abra o arquivo `docs/index.html` no navegador ou use uma extensão/servidor local, como o **Live Server** do VS Code.
+
+Para rodar testes, lint e build localmente (Node.js ≥ 18):
+
+```bash
+npm run check     # roda lint, verifica build e executa os testes
+npm run build     # gera Climate.js e os arquivos em dist/ a partir de src/
+npm test          # executa a suíte de testes unitários
+```
 
 ## 🧩 Como usar a engine em outro projeto
 
@@ -66,19 +81,33 @@ Adicione um `canvas` ao HTML:
 <canvas id="climateCanvas"></canvas>
 ```
 
-Carregue o arquivo `Climate.js`:
+### Via `<script>` tradicional ou CDN
 
 ```html
-<script src="./Climate.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/kaikdandrade/climate-engine@v1.0.0/dist/climate-engine.min.js"></script>
 ```
 
-Ou use via CDN apontando para este repositório:
+Ou usando o arquivo completo da raiz (`Climate.js`):
 
 ```html
-<script src="https://cdn.jsdelivr.net/gh/kaikdandrade/Web-Climate-Engine@main/Climate.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/kaikdandrade/climate-engine@v1.0.0/Climate.js"></script>
 ```
 
-Inicialize a engine:
+### Via ES Modules (`import`)
+
+```html
+<script type="module">
+  import Climate from "https://cdn.jsdelivr.net/gh/kaikdandrade/climate-engine@v1.0.0/dist/climate-engine.mjs";
+</script>
+```
+
+Ou em projetos Node / bundlers (com suporte a TypeScript via `Climate.d.ts`):
+
+```js
+import Climate from "climate-engine";
+```
+
+### Inicialização
 
 ```html
 <script>
@@ -93,11 +122,6 @@ Inicialize a engine:
     );
   }
 
-  function loop(timestamp) {
-    climate.tick(timestamp);
-    requestAnimationFrame(loop);
-  }
-
   window.addEventListener("resize", resize);
 
   resize();
@@ -105,25 +129,27 @@ Inicialize a engine:
   climate.setIntensity(60);
   climate.setWindPower(30);
   climate.setWindDirection("right");
-
-  requestAnimationFrame(loop);
+  climate.start();
 </script>
 ```
 
+> Você também pode controlar o loop manualmente chamando `climate.tick(timestamp)` dentro do seu próprio `requestAnimationFrame`.
+
 ## ⚙️ API básica
 
-### `new Climate({ canvas, onFlash, showFps, fpsPosition })`
+### `new Climate({ canvas, onFlash, showFps, fpsPosition, transitionDuration })`
 
 Cria uma nova instância da engine.
 
 - `canvas`: referência do elemento `<canvas>` onde os efeitos serão renderizados.
-- `onFlash`: função opcional chamada em efeitos de clarão, como relâmpagos.
+- `onFlash`: função opcional chamada em efeitos de clarão, como relâmpagos e bólidos.
 - `showFps`: quando `true`, a engine desenha o FPS no canvas (padrão `false`).
 - `fpsPosition`: canto do FPS desenhado (padrão `"top-right"`).
+- `transitionDuration`: duração em ms do crossfade suave ao trocar de clima (padrão `450`; use `0` para troca instantânea).
 
-### `setClimate(climate)`
+### `setClimate(climate)` e `setTransitionDuration(ms)`
 
-Altera o clima atual.
+Altera o clima atual com transição suave (quando já houve renderização).
 
 Valores aceitos:
 
@@ -150,7 +176,7 @@ Define a intensidade do clima, de `1` a `100`.
 climate.setIntensity(75);
 ```
 
-### `setWindPower(value)`
+### `setWindPower(value)` e `getWindRule(climate?)`
 
 Define a força do vento, de `0` a `100`.
 
@@ -180,11 +206,14 @@ climate.applyDefaults(); // { intensity: 75, windPower: 40, windDirection: "righ
 
 Define a direção do vento nos climas compatíveis.
 
-Valores principais:
+Valores aceitos:
 
 ```js
 "right"
 "left"
+"diagonal_right"
+"diagonal_left"
+"swirl"
 ```
 
 ### `popBubbleAt(x, y)` e `getBubbleAt(x, y)`
@@ -244,23 +273,19 @@ Atualiza o tamanho interno do canvas. Use sempre que a janela mudar de tamanho.
 climate.resize(window.innerWidth, window.innerHeight, window.devicePixelRatio || 1);
 ```
 
-### `tick(timestamp)`
+### `start()`, `stop()`, `tick(timestamp)` e `destroy()` / `dispose()`
 
-Atualiza e desenha o frame atual. Deve ser chamado dentro de `requestAnimationFrame`.
-
-```js
-function loop(timestamp) {
-  climate.tick(timestamp);
-  requestAnimationFrame(loop);
-}
-```
+- `start()` / `stop()`: inicia e interrompe um loop interno com `requestAnimationFrame`.
+- `tick(timestamp)`: atualiza e desenha um frame (para uso com loop manual).
+- `destroy()` (ou `dispose()`): interrompe o loop, limpa o canvas e libera caches e camadas offscreen.
 
 ## 🛠️ Tecnologias
 
-- HTML5
+- HTML5 & Canvas API
 - CSS3
-- JavaScript puro
-- Canvas API
+- JavaScript puro (ES Modules + UMD)
+- TypeScript declarations (`.d.ts`)
+- Node.js Test Runner & GitHub Actions
 - GitHub Pages
 
 ## 📌 Observações

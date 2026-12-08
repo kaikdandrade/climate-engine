@@ -5,13 +5,21 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#0b1220" />
-    <title data-lang="meta/title">Web Climate Engine</title>
+    <title data-lang="meta/title">Climate Engine</title>
     <link rel="stylesheet" href="style.css">
     <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
     <!-- Usa o Climate.js local (Live Server na raiz do repo); se não existir, como no GitHub Pages, cai para o CDN. -->
     <script src="../Climate.js"></script>
     <script>
-        window.Climate || document.write('<script src="https://cdn.jsdelivr.net/gh/kaikdandrade/Web-Climate-Engine@main/Climate.js"><\/script>');
+        window.ClimateReady = window.Climate
+            ? Promise.resolve()
+            : new Promise((resolve, reject) => {
+                const s = document.createElement("script");
+                s.src = "https://cdn.jsdelivr.net/gh/kaikdandrade/climate-engine@main/Climate.js";
+                s.onload = resolve;
+                s.onerror = reject;
+                document.head.appendChild(s);
+            });
     </script>
 </head>
 
@@ -31,7 +39,7 @@
             <div class="brand">
                 <span class="brand-icon" id="brandIcon" aria-hidden="true">☀️</span>
                 <div class="brand-text">
-                    <span class="eyebrow" data-lang="panel/eyebrow">Atmosphere Engine</span>
+                    <span class="eyebrow" data-lang="panel/eyebrow">Climate Engine</span>
                     <h1 id="panelTitle"><span id="currentName">Daily Cycle</span></h1>
                     <span class="fps-chip" id="fpsChip" aria-live="off">-- FPS</span>
                 </div>

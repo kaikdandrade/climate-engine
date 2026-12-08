@@ -1,4 +1,5 @@
-window.addEventListener("DOMContentLoaded", () => {
+window.addEventListener("DOMContentLoaded", async () => {
+  if (window.ClimateReady) await window.ClimateReady;
   // O main.js é a ponte entre HTML e Climate: a classe não acessa o DOM.
   const $ = (id) => document.getElementById(id);
   const canvas = $("climateCanvas");
@@ -94,6 +95,22 @@ linear-gradient(180deg, #010409 0%, #03101d 45%, #0a1c2c 80%, #16303a 100%)`,
 linear-gradient(180deg, #01020a 0%, #080a22 50%, #161538 100%)`,
     bubbles: `radial-gradient(circle at 50% -10%, rgba(160, 235, 255, 0.35), transparent 45%),
 linear-gradient(180deg, #0f6f8f 0%, #0a4c6d 50%, #062a45 100%)`,
+  };
+
+  const THEME_COLORS = {
+    sunny: "#5fa8d8",
+    night: "#02040d",
+    rain: "#08111f",
+    storm: "#050816",
+    snow: "#0e1825",
+    autumn: "#3b2d63",
+    petals: "#0b1025",
+    sandstorm: "#80522b",
+    blizzard: "#1a2a3a",
+    ashfall: "#120c0b",
+    aurora: "#010409",
+    meteors: "#01020a",
+    bubbles: "#0f6f8f",
   };
 
   const LANGUAGE_NAMES = { en: "EN", pt: "PT", es: "ES" };
@@ -216,9 +233,10 @@ linear-gradient(180deg, #0f6f8f 0%, #0a4c6d 50%, #062a45 100%)`,
     document.body.classList.add(climate, ...(EXTRA_BODY_CLASSES[climate] || []));
     const night = climate === "sunny" && app.isNight();
     document.body.classList.toggle("night", night);
-    document.body.style.background = BACKGROUNDS[night ? "night" : climate];
+    const key = night ? "night" : climate;
+    document.body.style.background = BACKGROUNDS[key];
     // Cor da barra do navegador no celular acompanha o clima.
-    document.querySelector('meta[name="theme-color"]').setAttribute("content", night ? "#02040d" : "#0b1220");
+    document.querySelector('meta[name="theme-color"]').setAttribute("content", THEME_COLORS[key] || "#0b1220");
   }
 
   function renderLabels() {
@@ -260,7 +278,7 @@ linear-gradient(180deg, #0f6f8f 0%, #0a4c6d 50%, #062a45 100%)`,
     ui.pauseBtn.title = pauseLabel;
     ui.pauseBtn.classList.toggle("is-active", paused);
 
-    const fs = Boolean(document.fullscreenElement);
+    const fs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
     ui.fullscreenBtn.querySelector("[data-lang]").textContent = t(fs ? "panel/exitFullscreen" : "panel/fullscreen");
   }
 
@@ -413,6 +431,7 @@ linear-gradient(180deg, #0f6f8f 0%, #0a4c6d 50%, #062a45 100%)`,
     else requestFs.call(root);
   });
   document.addEventListener("fullscreenchange", renderLabels);
+  document.addEventListener("webkitfullscreenchange", renderLabels);
 
   // Recolher/expandir painel.
   function setCollapsed(collapsed) {

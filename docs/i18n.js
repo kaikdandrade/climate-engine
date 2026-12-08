@@ -11,7 +11,7 @@ window.CLIMATE_DICTIONARY = {
   languages: {
     en: {
       lang: "en-US",
-      meta: { title: "Web Climate Engine" },
+      meta: { title: "Climate Engine" },
       panel: {
         toggle: "Show or hide controls",
         show: "Show controls",
@@ -25,8 +25,7 @@ window.CLIMATE_DICTIONARY = {
         hide: "Hide UI",
         shortcuts: "H hide · Space pause",
         bubbleHint: "Tap or click a bubble to pop it.",
-        eyebrow: "Atmosphere Engine",
-        title: "Climate<br><strong>Controls</strong>",
+        eyebrow: "Climate Engine",
         climate: "Climate",
         timeOfDay: "Time of Day",
         intensity: "Intensity",
@@ -36,8 +35,6 @@ window.CLIMATE_DICTIONARY = {
         language: "Language",
         pause: "Pause",
         resume: "Resume",
-        on: "On",
-        off: "Off",
       },
       quality: { auto: "Auto", low: "Light", high: "High", hint: "Fewer particles and a lower canvas resolution on weaker devices." },
       fps: {
@@ -61,7 +58,7 @@ window.CLIMATE_DICTIONARY = {
         bubbles: "Bubbles",
       },
       badge: { day: "Daily · Day", night: "Daily · Night" },
-      time: { autoShort: "Auto", auto: "Auto (clock)", autoState: "Auto · {state}", day: "Day", night: "Night", off: "—" },
+      time: { autoShort: "Auto", day: "Day", night: "Night" },
       wind: {
         right: "Right",
         left: "Left",
@@ -69,19 +66,16 @@ window.CLIMATE_DICTIONARY = {
         ownSwirl: "Own swirl",
         speedOnly: "Speed only",
         meteors: "Opposite to wind",
-        min: "Min. {min}%",
         tipNone: "This climate has no wind.",
         tipOwn: "In this climate the gale is controlled by the effect itself.",
         tipSnow: "In Snow, Wind Power only changes how fast the flakes fall.",
         tipRequired: "This climate needs wind: minimum {min}%.",
         tipOptional: "Optional: 0% leaves the climate completely calm.",
       },
-      smallScreen:
-        "Small screen detected. For a better experience, use a device with a larger screen or turn on “Desktop site” in your browser.",
     },
     pt: {
       lang: "pt-BR",
-      meta: { title: "Web Climate Engine" },
+      meta: { title: "Climate Engine" },
       panel: {
         toggle: "Mostrar ou ocultar controles",
         show: "Mostrar controles",
@@ -95,8 +89,7 @@ window.CLIMATE_DICTIONARY = {
         hide: "Ocultar UI",
         shortcuts: "H oculta · Espaço pausa",
         bubbleHint: "Toque ou clique numa bolha para estourar.",
-        eyebrow: "Motor Atmosférico",
-        title: "Controles<br><strong>de Clima</strong>",
+        eyebrow: "Climate Engine",
         climate: "Clima",
         timeOfDay: "Hora do dia",
         intensity: "Intensidade",
@@ -106,8 +99,6 @@ window.CLIMATE_DICTIONARY = {
         language: "Idioma",
         pause: "Pausar",
         resume: "Retomar",
-        on: "Ligado",
-        off: "Desligado",
       },
       quality: { auto: "Auto", low: "Leve", high: "Alta", hint: "Menos partículas e resolução menor do canvas em aparelhos mais fracos." },
       fps: {
@@ -131,7 +122,7 @@ window.CLIMATE_DICTIONARY = {
         bubbles: "Bolhas",
       },
       badge: { day: "Ciclo · Dia", night: "Ciclo · Noite" },
-      time: { autoShort: "Auto", auto: "Automático (relógio)", autoState: "Auto · {state}", day: "Dia", night: "Noite", off: "—" },
+      time: { autoShort: "Auto", day: "Dia", night: "Noite" },
       wind: {
         right: "Direita",
         left: "Esquerda",
@@ -139,19 +130,16 @@ window.CLIMATE_DICTIONARY = {
         ownSwirl: "Redemoinho próprio",
         speedOnly: "Só velocidade",
         meteors: "Contra o vento",
-        min: "Mín. {min}%",
         tipNone: "Este clima não tem vento.",
         tipOwn: "Neste clima, o vendaval é controlado pelo próprio efeito.",
         tipSnow: "Na Neve, a força do vento só muda a velocidade dos flocos.",
         tipRequired: "Este clima precisa de vento: mínimo de {min}%.",
         tipOptional: "Opcional: 0% deixa o clima totalmente calmo.",
       },
-      smallScreen:
-        "Tela pequena detectada. Para uma experiência melhor, acesse em um aparelho com tela maior ou ative a opção “Exibir como computador” no navegador.",
     },
     es: {
       lang: "es-ES",
-      meta: { title: "Web Climate Engine" },
+      meta: { title: "Climate Engine" },
       panel: {
         toggle: "Mostrar u ocultar controles",
         show: "Mostrar controles",
@@ -165,8 +153,7 @@ window.CLIMATE_DICTIONARY = {
         hide: "Ocultar UI",
         shortcuts: "H oculta · Espacio pausa",
         bubbleHint: "Toca o haz clic en una burbuja para reventarla.",
-        eyebrow: "Motor Atmosférico",
-        title: "Controles<br><strong>del Clima</strong>",
+        eyebrow: "Climate Engine",
         climate: "Clima",
         timeOfDay: "Hora del día",
         intensity: "Intensidad",
@@ -176,8 +163,6 @@ window.CLIMATE_DICTIONARY = {
         language: "Idioma",
         pause: "Pausar",
         resume: "Reanudar",
-        on: "Activado",
-        off: "Desactivado",
       },
       quality: { auto: "Auto", low: "Ligera", high: "Alta", hint: "Menos partículas y menor resolución del canvas en dispositivos más débiles." },
       fps: {
@@ -201,7 +186,7 @@ window.CLIMATE_DICTIONARY = {
         bubbles: "Burbujas",
       },
       badge: { day: "Ciclo · Día", night: "Ciclo · Noche" },
-      time: { autoShort: "Auto", auto: "Automático (reloj)", autoState: "Auto · {state}", day: "Día", night: "Noche", off: "—" },
+      time: { autoShort: "Auto", day: "Día", night: "Noche" },
       wind: {
         right: "Derecha",
         left: "Izquierda",
@@ -209,15 +194,12 @@ window.CLIMATE_DICTIONARY = {
         ownSwirl: "Remolino propio",
         speedOnly: "Solo velocidad",
         meteors: "Contra el viento",
-        min: "Mín. {min}%",
         tipNone: "Este clima no tiene viento.",
         tipOwn: "En este clima, el vendaval lo controla el propio efecto.",
         tipSnow: "En la Nieve, la fuerza del viento solo cambia la velocidad de los copos.",
         tipRequired: "Este clima necesita viento: mínimo {min}%.",
         tipOptional: "Opcional: 0% deja el clima totalmente en calma.",
       },
-      smallScreen:
-        "Pantalla pequeña detectada. Para una mejor experiencia, usa un dispositivo con pantalla más grande o activa “Ver versión de escritorio” en el navegador.",
     },
   },
 };

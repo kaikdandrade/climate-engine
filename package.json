@@ -1,0 +1,55 @@
+{
+  "name": "climate-engine",
+  "version": "1.0.0",
+  "description": "Real-time HTML5 Canvas atmospheric & weather particle engine with zero runtime dependencies.",
+  "main": "./Climate.js",
+  "module": "./dist/climate-engine.mjs",
+  "types": "./Climate.d.ts",
+  "exports": {
+    ".": {
+      "types": "./Climate.d.ts",
+      "import": "./dist/climate-engine.mjs",
+      "require": "./Climate.js",
+      "default": "./Climate.js"
+    }
+  },
+  "files": [
+    "Climate.js",
+    "Climate.d.ts",
+    "dist/",
+    "src/",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:check": "node scripts/build.mjs --check",
+    "test": "node --test tests/*.test.mjs",
+    "lint": "node scripts/lint.mjs",
+    "check": "npm run lint && npm run build:check && npm test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kaikdandrade/climate-engine.git"
+  },
+  "homepage": "https://kaikdandrade.github.io/climate-engine/",
+  "bugs": {
+    "url": "https://github.com/kaikdandrade/climate-engine/issues"
+  },
+  "keywords": [
+    "canvas",
+    "weather",
+    "climate",
+    "particles",
+    "animation",
+    "rain",
+    "snow",
+    "aurora",
+    "vanilla-js"
+  ],
+  "author": "Kaik D' Andrade",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
