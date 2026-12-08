@@ -84,20 +84,20 @@ Adicione um `canvas` ao HTML:
 ### Via `<script>` tradicional ou CDN
 
 ```html
-<script src="https://cdn.jsdelivr.net/gh/kaikdandrade/climate-engine@v1.0.0/dist/climate-engine.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/kaikdandrade/climate-engine@v1.0.1/dist/climate-engine.min.js"></script>
 ```
 
 Ou usando o arquivo completo da raiz (`Climate.js`):
 
 ```html
-<script src="https://cdn.jsdelivr.net/gh/kaikdandrade/climate-engine@v1.0.0/Climate.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/kaikdandrade/climate-engine@v1.0.1/Climate.js"></script>
 ```
 
 ### Via ES Modules (`import`)
 
 ```html
 <script type="module">
-  import Climate from "https://cdn.jsdelivr.net/gh/kaikdandrade/climate-engine@v1.0.0/dist/climate-engine.mjs";
+  import Climate from "https://cdn.jsdelivr.net/gh/kaikdandrade/climate-engine@v1.0.1/dist/climate-engine.mjs";
 </script>
 ```
 

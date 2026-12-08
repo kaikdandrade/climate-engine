@@ -1,6 +1,6 @@
 {
   "name": "climate-engine",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Real-time HTML5 Canvas atmospheric & weather particle engine with zero runtime dependencies.",
   "main": "./Climate.js",
   "module": "./dist/climate-engine.mjs",

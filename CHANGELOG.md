@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.0.1] - 2026-12-08
+
+### Changed
+- Bumped package version and CDN examples to `v1.0.1`.
+
 ## [1.0.0] - 2026-12-08
 
 ### Added
